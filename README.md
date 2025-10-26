@@ -147,3 +147,17 @@ Concurrent transfers are handled with transactional locks and TigerBeetle ledger
 - Add gRPC interface for internal services
 - Enhance monitoring with Prometheus
 - Improve distributed locking mechanism
+
+---
+
+### Note on TigerBeetle Setup
+During the development process, I encountered persistent issues running the TigerBeetle Docker container. Despite spending over three days troubleshooting—including testing multiple versions, rebuilding the image, adjusting configurations, and experimenting with different entrypoint commands—the container consistently failed to start due to internal path and initialization errors (Path does not exist / tigerbeetle: not found).
+
+As a result, I was unable to fully start the service and perform end-to-end integration testing with TigerBeetle. However, all other components of the system (PostgreSQL, Redis, API endpoints, and business logic) were implemented and are ready to integrate once the TigerBeetle service runs successfully.
+
+---
+## Author
+
+Sajjad Pouladvand
+
+Backend Engineer (Go, System Design, Distributed Systems)
