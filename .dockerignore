@@ -1,0 +1,14 @@
+.git
+#.github/
+.gitignore
+.idea
+.vscode
+.DS_Store
+.gitlab-ci.yml
+.gitmodules
+Dockerfile
+docker-compose.example.yml
+docker-compose.dev.yml
+docker-compose.yml
+deploy/
+README.md

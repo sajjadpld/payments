@@ -1,0 +1,71 @@
+version: "3.9"
+
+services:
+  # PostgreSQL
+  postgres:
+    image: postgres:16
+    container_name: payments_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: payments_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    networks:
+      - backend
+
+  # Redis
+  redis:
+    image: redis:7
+    container_name: payments_redis
+    restart: always
+    ports:
+      - "6379:6379"
+    networks:
+      - backend
+
+  # TigerBeetle
+  tigerbeetle:
+    image: ghcr.io/tigerbeetle/tigerbeetle
+    container_name: payments_tigerbeetle
+    command:
+      - "start"
+      - "--cluster=0"
+      - "--replica=0"
+      - "--addresses=0.0.0.0:3001"
+      - "/data/tigerbeetle.tiger"
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./data:/data
+    security_opt:
+      - "seccomp=unconfined"
+    networks:
+      - backend
+
+  # Payment Service
+  payments_service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: payments_service
+    depends_on:
+      - postgres
+      - redis
+      - tigerbeetle
+    ports:
+      - "8080:8080"
+    networks:
+      - backend
+    restart: on-failure
+
+volumes:
+  pg_data:
+  tb_data:
+
+networks:
+  backend:
+    driver: bridge
